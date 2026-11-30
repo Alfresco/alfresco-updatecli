@@ -92,7 +92,7 @@ matrix:
       version: "~1"
       versionFilterKind: semver
     sync: &sync_ga_version_spec
-      version: "~5.3"
+      version: "~5.4"
       versionFilterKind: semver
     adw: &adw_ga_version_spec
       version: ">=7.3"
