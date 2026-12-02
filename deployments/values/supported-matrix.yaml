@@ -229,8 +229,8 @@ matrix:
   community-next:
     id: com-next
     # Same as 'community', except batch-indexing and search also track their "-A.N"
-    # development tags, and postgres/elasticsearch (generic test infra, not Alfresco products)
-    # are pinned to whatever this repo's test environment currently supports.
+    # development tags, and postgres/elasticsearch/kibana/opensearch (generic test infra, not Alfresco products)
+    # are pinned to whatever the consuming repos' test environments currently support.
     activemq:
       <<: *activemq6_ga_version_spec
       image: docker.io/alfresco/alfresco-activemq
@@ -242,6 +242,20 @@ matrix:
       version: "~8.17"
       versionFilterKind: semver
       image: elasticsearch
+    # Kibana has to match the Elasticsearch 8.17 line above.
+    # kibana, elasticsearch9 and opensearch are used by the alfresco-audit-storage test environment.
+    kibana:
+      version: "~8.17"
+      versionFilterKind: semver
+      image: kibana
+    elasticsearch9:
+      version: "~9"
+      versionFilterKind: semver
+      image: docker.elastic.co/elasticsearch/elasticsearch
+    opensearch:
+      version: "~3"
+      versionFilterKind: semver
+      image: opensearchproject/opensearch
     search:
       version: "~2.0.0-0"
       versionFilterKind: regex/semver
