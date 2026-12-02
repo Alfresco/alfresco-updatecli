@@ -1,15 +1,23 @@
 # Repository guidance
 
-This repository is the shared source of truth for **which Alfresco component versions are supported per ACS release line**, expressed as an [updatecli](https://www.updatecli.io/) manifest. Downstream deployment repos (e.g. `acs-deployment`, docker-compose installers) consume these files to automatically open PRs that bump image tags in their own compose/Helm files.
+This repository is the shared source of truth for **which Alfresco component versions are supported per ACS release line**. Downstream repos read it to automatically open PRs that bump versions in their own compose files, Helm charts, Dockerfiles and test environments.
 
 ## Layout
 
-- `deployments/uber-manifest.tpl` — Go-templated updatecli manifest. It is generic: it iterates over `.matrix` and, for each release line, emits updatecli `sources` (discover the latest matching version) and `targets` (write that version into a downstream file).
-- `deployments/values/supported-matrix.yaml` — the version matrix consumed by the template. This is the file that changes most often.
+- `deployments/values/supported-matrix.yaml` — the version matrix. This is the file that changes most often.
+- `deployments/uber-manifest.tpl` — Go-templated [updatecli](https://www.updatecli.io/) manifest. It iterates over `.matrix` and, for each release line, emits updatecli `sources` (discover the latest matching version) and `targets` (write that version into a downstream file).
 
-## How the two files fit together
+## The matrix is a public data contract
 
-The matrix defines release lines (`next`, `current`, `25.N`, `23.N`, `community`), each with a short `id` (`next`, `current`, `25n`, `23n`, `com`) and a set of components with version constraints. Every source/target the template generates is suffixed with the line's `id` (e.g. `repositoryTag_current`, `shareValues_25n`), so the same component across different lines never collides.
+`supported-matrix.yaml` is the product. `uber-manifest.tpl` is one of its consumers, not its schema. Other repos pass the matrix as a values file to their own updatecli manifests and read entries directly (e.g. `index .matrix "community-next"`). The README lists the known consumers and how each one reads the matrix.
+
+- A matrix entry does not need a block in `uber-manifest.tpl`. It needs a consumer, here or downstream. Test-infra entries such as `postgres` or `elasticsearch` under `community-next` are read only by downstream manifests.
+- Treat release-line names, component keys and the fields inside a component (`version`, `versionFilterKind`, `pattern`, `regex`, `image`) as an API. Renaming or removing any of them, or changing what a field means, breaks consumers silently, and nothing in this repo's CI catches it. Check the consumers in the README before such a change.
+- Add template blocks only when a component should be written into the files the uber manifest targets (the deployment repos' compose and Helm files).
+
+## How the matrix and the template fit together
+
+The matrix defines release lines (`next`, `current`, `25.N`, `23.N`, `community`, `community-next`), each with a short `id` (`next`, `current`, `25n`, `23n`, `com`, `com-next`) and a set of components with version constraints. Every source/target the template generates is suffixed with the line's `id` (e.g. `repositoryTag_current`, `shareValues_25n`), so the same component across different lines never collides.
 
 `versionFilterKind` selects how a component's `version` is interpreted:
 - `semver` — the `version` is a semver constraint (`~26`, `>=5.0.0-0`, `~5.3`).
@@ -38,4 +46,4 @@ To exercise the manifest end-to-end you need updatecli, the env vars above, and 
 
 ## Editing the matrix
 
-Adding or updating a component means editing `supported-matrix.yaml` and, if it is a brand-new component, adding matching `sources`/`targets` blocks to `uber-manifest.tpl`. Keep the component key identical across the matrix and the template (`index . "search-enterprise"` in the template maps to the `search-enterprise:` matrix key — hyphenated keys are accessed with `index`, dotted-name keys with `.foo`).
+Adding or updating a component means editing `supported-matrix.yaml`. If the uber manifest should also write a brand-new component into deployment files, add matching `sources`/`targets` blocks to `uber-manifest.tpl`. Don't flag a matrix entry just because the template doesn't reference it (see "The matrix is a public data contract"). Keep the component key identical across the matrix and the template (`index . "search-enterprise"` in the template maps to the `search-enterprise:` matrix key — hyphenated keys are accessed with `index`, dotted-name keys with `.foo`).
