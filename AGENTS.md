@@ -17,7 +17,7 @@ This repository is the shared source of truth for **which Alfresco component ver
 
 ## How the matrix and the template fit together
 
-The matrix defines release lines (`next`, `current`, `26.N`, `25.N`, `23.N`, `community`, `community-next`), each with a short `id` (`next`, `current`, `26n`, `25n`, `23n`, `com`, `com-next`) and a set of components with version constraints. Every source/target the template generates is suffixed with the line's `id` (e.g. `repositoryTag_current`, `shareValues_25n`), so the same component across different lines never collides.
+The matrix defines release lines (`next`, `current`, `25.N`, `23.N`, `community`, `community-next`), each with a short `id` (`next`, `current`, `25n`, `23n`, `com`, `com-next`) and a set of components with version constraints. Every source/target the template generates is suffixed with the line's `id` (e.g. `repositoryTag_current`, `shareValues_25n`), so the same component across different lines never collides.
 
 `versionFilterKind` selects how a component's `version` is interpreted:
 - `semver` — the `version` is a semver constraint (`~26`, `>=5.0.0-0`, `~5.3`).

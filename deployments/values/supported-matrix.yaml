@@ -79,7 +79,7 @@ matrix:
   current:
     id: current
     acs: &acs_ga_version_spec
-      version: "~27"
+      version: "~26"
       versionFilterKind: semver
     activemq: &activemq6_ga_version_spec
       version: "6.2"
@@ -133,38 +133,6 @@ matrix:
     audit-storage: &audit_storage_ga_version_spec
       version: ">=1.3"
       versionFilterKind: semver
-
-  26.N:
-    id: 26n
-    acs: &acs_26_ga_version_spec
-      version: "~26"
-      versionFilterKind: semver
-    activemq: *activemq6_ga_version_spec
-    share: *acs_26_ga_version_spec
-    search-enterprise: *search_ent_ga_version_spec
-    cic-connector: *cic_connector_ga_version_spec
-    sync: *sync_ga_version_spec
-    adw: *adw_ga_version_spec
-    adminApp: *acc_ga_version_spec
-    onedrive: *onedrive_ga_version_spec
-    msteams: *msteams_ga_version_spec
-    intelligence: *ais_ga_version_spec
-    trouter: *ats_ga_version
-    sfs: *ats_ga_version
-    tengine-aio: *tengines_ga_version_spec
-    tengine-misc: *tengines_ga_version_spec
-    tengine-im: *tengines_ga_version_spec
-    tengine-lo: *tengines_ga_version_spec
-    tengine-tika: *tengines_ga_version_spec
-    tengine-pdf: *tengines_ga_version_spec
-    pdf-renderer: *pdf_renderer_version
-    activiti:
-      version: *activiti_ga_version
-      pattern: *ga_pattern
-    activiti-admin:
-      version: *activiti_ga_version
-      pattern: *ga_pattern
-    audit-storage: *audit_storage_ga_version_spec
 
   25.N:
     id: 25n
